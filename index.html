@@ -6,118 +6,162 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>2-3 青春心語Yes - 不迷路｜青春倡議徽章提示語產生器</title>
   <style>
-    :root {
-      --bg1: #fef8ff; --bg2: #eefcf8; --card: rgba(255,255,255,0.88); --text: #253238; --muted: #5f7078;
-      --primary: #24b6a4; --primary-2: #ffb347; --primary-dark: #5a3357; --shadow: 0 18px 48px rgba(70,34,68,.16); --radius: 24px;
-    }
-    * { box-sizing: border-box; } html { scroll-behavior: smooth; }
-    body { margin:0; min-height:100vh; font-family:"Microsoft JhengHei","Noto Sans TC",Arial,sans-serif; color:var(--text); line-height:1.65;
-      background: radial-gradient(circle at 10% 15%, color-mix(in srgb, var(--primary) 24%, transparent), transparent 0 20%), radial-gradient(circle at 90% 18%, color-mix(in srgb, var(--primary-2) 22%, transparent), transparent 0 18%), radial-gradient(circle at 80% 80%, rgba(255,208,87,.18), transparent 0 18%), linear-gradient(180deg,#fef8ff 0%, #eefcf8 100%); overflow-x:hidden; }
-    .bg-deco,.bg-deco::before,.bg-deco::after { position:fixed; border-radius:999px; pointer-events:none; z-index:0; filter:blur(6px); }
-    .bg-deco { width:260px; height:260px; left:-80px; top:80px; background: color-mix(in srgb, var(--primary) 18%, transparent); animation: floatA 10s ease-in-out infinite; }
-    .bg-deco::before { content:""; width:190px; height:190px; position:fixed; right:4vw; top:20vh; background: color-mix(in srgb, var(--primary-2) 16%, transparent); animation: floatB 12s ease-in-out infinite; }
-    .bg-deco::after { content:""; width:160px; height:160px; position:fixed; right:12vw; bottom:8vh; background: rgba(255,208,87,.14); animation: floatC 11s ease-in-out infinite; }
-    @keyframes floatA {0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(24px) rotate(5deg)}}
-    @keyframes floatB {0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
-    @keyframes floatC {0%,100%{transform:translate(0,0)}50%{transform:translate(14px,-20px)}}
-    .wrap { width:min(980px, calc(100% - 28px)); margin:28px auto 42px; position:relative; z-index:1; }
-    header { position:relative; overflow:hidden; margin-bottom:18px; padding:28px 26px; background:linear-gradient(135deg, rgba(255,255,255,.95), rgba(255,255,255,.78)); border:1px solid rgba(255,255,255,.72); border-radius:28px; box-shadow:var(--shadow); backdrop-filter:blur(12px); }
-    header::after { content:"✨"; position:absolute; right:24px; top:18px; font-size:2rem; animation:sparkle 2s ease-in-out infinite; }
-    @keyframes sparkle {0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.18) rotate(10deg)}}
-    .eyebrow { display:inline-flex; align-items:center; gap:8px; padding:7px 12px; margin-bottom:12px; border-radius:999px; background:color-mix(in srgb, var(--primary) 10%, white); color:var(--primary-dark); font-weight:700; font-size:.92rem; }
-    h1 { margin:0 0 8px; font-size:clamp(1.75rem, 4vw, 2.45rem); color:#24313b; letter-spacing:.02em; }
-    .subtitle { margin:0; color:var(--muted); font-size:1rem; }
-    .mini-topic { margin-top:12px; padding:12px 14px; border-radius:16px; background:color-mix(in srgb, var(--primary-2) 10%, white); color:#245a5d; font-size:.95rem; }
-    .progress { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin:18px 0 20px; }
-    .step-pill { padding:11px 8px; text-align:center; border-radius:999px; font-size:.92rem; background:rgba(255,255,255,.65); color:var(--muted); border:1px solid rgba(255,255,255,.8); box-shadow:0 10px 26px rgba(0,0,0,.04); transition:.2s ease; }
-    .step-pill.active { transform:translateY(-2px) scale(1.01); background:linear-gradient(90deg, var(--primary), var(--primary-2)); color:#fff; border-color:transparent; font-weight:800; }
-    .card { display:none; padding:24px; background:var(--card); border:1px solid rgba(255,255,255,.8); border-radius:var(--radius); box-shadow:var(--shadow); backdrop-filter:blur(12px); animation:fade .22s ease-in-out; }
-    .card.active { display:block; } @keyframes fade {from{opacity:0;transform:translateY(8px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
-    h2 { margin:0 0 12px; color:#26333b; font-size:1.34rem; } .hint { margin:0 0 18px; color:var(--muted); }
-    .intro-grid,.feature-grid { display:grid; gap:14px; } .intro-grid { grid-template-columns:1.2fr .8fr; } .feature-grid { grid-template-columns:repeat(3,1fr); margin-top:18px; }
-
-```
-.hero-panel{position:relative; overflow:hidden; padding:24px; border-radius:24px; background:
-  linear-gradient(135deg, rgba(255,255,255,.92), rgba(255,255,255,.68)),
-  linear-gradient(120deg, color-mix(in srgb, var(--primary) 12%, white), color-mix(in srgb, var(--primary-2) 14%, white));
-  border:1px solid rgba(255,255,255,.92); box-shadow:0 16px 36px rgba(0,0,0,.06); animation:fade .28s ease-in-out;}
-.hero-panel::before,.hero-panel::after{content:""; position:absolute; border-radius:999px; pointer-events:none;}
-.hero-panel::before{width:150px; height:150px; right:-30px; top:-30px; background:color-mix(in srgb, var(--primary) 18%, transparent);}
-.hero-panel::after{width:110px; height:110px; left:-18px; bottom:-22px; background:color-mix(in srgb, var(--primary-2) 16%, transparent);}
-.hero-badge{display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px; background:rgba(255,255,255,.86); color:var(--primary-dark); font-weight:800; font-size:.9rem; box-shadow:0 8px 20px rgba(0,0,0,.05);}
-.hero-title{margin:14px 0 8px; font-size:clamp(1.55rem,3.5vw,2rem);}
-.hero-text{margin:0; max-width:720px; color:var(--muted); font-size:1rem;}
-.hero-steps{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:20px;}
-.hero-step{position:relative; padding:14px 12px 12px; border-radius:18px; background:rgba(255,255,255,.74); border:1px solid rgba(255,255,255,.95); text-align:center; box-shadow:0 10px 24px rgba(0,0,0,.04); animation:floatSoft 3.2s ease-in-out infinite;}
-.hero-step:nth-child(2){animation-delay:.2s}.hero-step:nth-child(3){animation-delay:.4s}.hero-step:nth-child(4){animation-delay:.6s}
-.hero-step span{display:inline-flex; width:30px; height:30px; align-items:center; justify-content:center; border-radius:999px; margin-bottom:8px; font-weight:900; color:#fff; background:linear-gradient(135deg,var(--primary),var(--primary-2));}
-.hero-step b{display:block; color:var(--primary-dark);}
-@keyframes floatSoft{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-
-.intro-box,.feature-box,.summary,.checklist,.tips-box { background:rgba(255,255,255,.56); border:1px solid rgba(255,255,255,.85); border-radius:18px; }
-.intro-box { padding:18px; } .intro-box strong{ color:var(--primary-dark); } .feature-box{ padding:16px; } .feature-box b{ display:block; margin-bottom:6px; color:var(--primary-dark); } .checklist{ padding:16px 18px; } .checklist li{ margin:8px 0; }
-.options { display:grid; gap:12px; }
-.option { width:100%; text-align:left; padding:16px 18px; background:rgba(255,255,255,.72); border:2px solid rgba(255,255,255,.8); border-radius:18px; cursor:pointer; transition:.18s ease; font:inherit; color:var(--text); box-shadow:0 10px 24px rgba(0,0,0,.03); position:relative; overflow:hidden; }
-.option::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, color-mix(in srgb, var(--primary) 0%, transparent), color-mix(in srgb, var(--primary) 10%, transparent), color-mix(in srgb, var(--primary-2) 12%, transparent)); opacity:0; transition:.18s ease; }
-.option:hover,.option.selected { transform:translateY(-2px); border-color:color-mix(in srgb, var(--primary) 55%, white); background:rgba(255,255,255,.92); } .option:hover::after,.option.selected::after{ opacity:1; }
-.option strong,.option span{ position:relative; z-index:1; display:block; } .option strong{ color:var(--primary-dark); font-size:1.05rem; margin-bottom:4px; } .option span{ color:var(--muted); font-size:.95rem; }
-.custom-box { display:none; margin-top:14px; padding:16px; background:rgba(255,244,209,.78); border:1px solid rgba(244,201,82,.45); border-radius:16px; } .custom-box.show{ display:block; animation:fade .2s ease-in-out; }
-label{ display:block; font-weight:800; margin-bottom:6px; color:#5b4450; }
-input[type="text"],textarea{ width:100%; padding:13px 14px; border:1px solid rgba(255,255,255,.85); border-radius:14px; font:inherit; resize:vertical; background:rgba(255,255,255,.92); color:#203039; }
-input[type="text"]:focus,textarea:focus{ outline:none; border-color:color-mix(in srgb, var(--primary) 55%, white); box-shadow:0 0 0 4px color-mix(in srgb, var(--primary) 10%, transparent); } textarea{ min-height:260px; white-space:pre-wrap; }
-.nav{ display:flex; gap:10px; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-top:22px; }
-.btn{ border:none; border-radius:14px; padding:12px 18px; cursor:pointer; font:inherit; font-weight:800; transition:.18s ease; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; box-shadow:0 10px 24px rgba(0,0,0,.07); } .btn:hover{ transform:translateY(-2px); }
-.btn.primary{ background:linear-gradient(90deg, var(--primary), color-mix(in srgb, var(--primary) 72%, white)); color:#fff; } .btn.secondary{ background:rgba(255,255,255,.76); color:var(--text); }
-.btn.link{ background:linear-gradient(90deg, #4e8cff, #6b8dff); color:#fff; position:relative; animation:wiggle 1.35s ease-in-out infinite; transform-origin:center; }
-.btn.link::after{ content:"前往生成"; position:absolute; top:-12px; right:-10px; background:#fff; color:#3f5fe0; font-size:.74rem; font-weight:900; padding:4px 8px; border-radius:999px; box-shadow:0 8px 18px rgba(65,83,179,.18); }
-@keyframes wiggle {0%,100%{transform:rotate(0deg) translateY(0)}10%{transform:rotate(-2deg) translateY(-1px)}20%{transform:rotate(2deg) translateY(-2px)}30%{transform:rotate(-2deg) translateY(-1px)}40%{transform:rotate(2deg) translateY(0)}50%{transform:rotate(0deg) translateY(0)}}
-.btn:disabled{ opacity:.45; cursor:not-allowed; transform:none!important; } .summary{ display:grid; gap:10px; margin:14px 0 18px; padding:16px; } .summary-row{ display:grid; grid-template-columns:120px 1fr; gap:10px; } .summary-row b{ color:var(--primary-dark); }
-.password{ font-size:1.2rem; font-weight:900; color:#8a4b00; background:rgba(255,244,209,.88); border:1px solid rgba(244,201,82,.55); border-radius:14px; padding:12px 14px; margin:12px 0; animation:pulse 2s ease-in-out infinite; }
-@keyframes pulse {0%,100%{box-shadow:0 0 0 0 rgba(244,201,82,0)}50%{box-shadow:0 0 0 8px rgba(244,201,82,.14)}} .copy-status{ margin-left:8px; color:#355d65; font-weight:800; } .footer-note{ color:var(--muted); font-size:.95rem; margin-top:12px; } .tips-box{ margin:14px 0 0; padding:14px 16px; border:1px dashed color-mix(in srgb, var(--primary) 30%, white); color:#556871; }
-@media (max-width:840px){ .intro-grid,.feature-grid,.progress,.hero-steps{ grid-template-columns:1fr; } }
-@media (max-width:680px){ .wrap{ width:min(100%, calc(100% - 18px)); margin:16px auto 24px; } header,.card{ padding:18px; } .summary-row{ grid-template-columns:1fr; } .btn.link::after{ display:none; } }
-```
-
+:root {
+  color-scheme: light;
+  --page: #f5f5f7; --surface: #fff; --text: #1d1d1f; --muted: #626269;
+  --line: #dedee3; --accent: #505fc2; --accent-dark: #35459f; --tint: #eeeffb;
+  --danger: #a12626; --danger-bg: #fff0ef; --radius: 22px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin:0; background:var(--page); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif; font-size:16px; line-height:1.65; -webkit-font-smoothing:antialiased; }
+button,input,textarea { font:inherit; }
+button,a,input,textarea { -webkit-tap-highlight-color:transparent; }
+a { color:var(--accent-dark); text-underline-offset:3px; }
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+.wrap { width:min(100% - 48px, 1080px); margin:0 auto; padding:42px 0 64px; }
+header { padding:0 0 26px; }
+.eyebrow { display:block; color:var(--accent-dark); font-weight:700; letter-spacing:.025em; font-size:.9rem; margin-bottom:8px; }
+h1 { margin:0; font-size:clamp(2rem,4.6vw,3.15rem); line-height:1.16; font-weight:760; letter-spacing:-.035em; }
+.subtitle { margin:12px 0 0; color:var(--muted); font-size:1.05rem; }
+.progress { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:7px; padding:0; margin:0 0 18px; list-style:none; }
+.step-pill { position:relative; display:flex; align-items:center; gap:8px; min-width:0; padding:11px 9px 12px; border-top:3px solid #d7d7dc; color:var(--muted); font-size:.88rem; line-height:1.4; }
+.step-pill.active { border-color:var(--accent); color:var(--accent-dark); font-weight:750; }
+.step-pill.done { border-color:var(--accent); color:var(--accent-dark); }
+.step-number { display:inline-grid; place-items:center; flex:none; width:23px; height:23px; border-radius:50%; color:var(--muted); background:#e8e8ed; font-size:.74rem; font-weight:700; }
+.active .step-number { background:var(--accent); color:white; }
+.done .step-number { background:var(--tint); color:var(--accent-dark); }
+.card { display:none; padding:clamp(20px,3.5vw,38px); background:var(--surface); border:1px solid #e5e5ea; border-radius:var(--radius); box-shadow:0 8px 24px rgba(25,29,40,.045); }
+.card.active { display:block; }
+.card h2 { margin:0 0 8px; font-size:clamp(1.42rem,2.5vw,2rem); line-height:1.3; letter-spacing:-.02em; font-weight:750; }
+.card h2:focus { outline:none; }
+.hint { margin:0 0 23px; color:var(--muted); }
+.game-layout { display:grid; grid-template-columns:minmax(0, 1fr) minmax(215px, 258px); gap:24px; align-items:start; }
+.game-frame { background:#f4f4f6; border:1px solid var(--line); border-radius:15px; overflow:hidden; }
+.wordwall-game { display:block; border:0; width:100%; height:clamp(380px,46vw,540px); background:#f4f4f6; }
+.game-help { color:var(--muted); font-size:.86rem; margin:9px 0 0; }
+.verification { min-width:0; padding:20px; border:1px solid var(--line); border-radius:16px; background:#fafafa; }
+.score-label { margin:0; font-size:.87rem; font-weight:650; color:var(--muted); }
+.target-score { display:flex; align-items:baseline; gap:5px; margin:2px 0 10px; color:var(--accent-dark); }
+.target-score strong { font-size:3rem; line-height:1.15; font-weight:760; letter-spacing:-.04em; font-variant-numeric:tabular-nums; }
+.target-score span { font-weight:650; }
+.score-guidance { font-size:.91rem; margin:0 0 17px; }
+label { display:block; font-weight:700; font-size:.95rem; margin:0 0 7px; }
+input[type=text], textarea { width:100%; padding:12px 14px; border:1px solid #b9b9c0; border-radius:12px; color:var(--text); background:#fff; line-height:1.65; }
+input::placeholder { color:#77777d; }
+input:focus,textarea:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--tint); }
+input[aria-invalid=true] { border-color:var(--danger); }
+.form-note { font-size:.8rem; color:var(--muted); margin:10px 0 0; line-height:1.55; }
+.verification .btn { width:100%; margin-top:12px; }
+.score-feedback { color:var(--danger); background:var(--danger-bg); border-radius:10px; font-size:.88rem; padding:10px 12px; margin:12px 0 0; }
+.score-feedback[hidden] { display:none; }
+.options { display:grid; gap:12px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.option { display:flex; flex-direction:column; justify-content:center; text-align:left; position:relative; min-height:82px; width:100%; border:1px solid var(--line); border-radius:14px; padding:15px 42px 15px 16px; background:#fff; color:var(--text); cursor:pointer; transition:border-color .15s,background .15s; }
+.option::after { content:""; width:19px; height:19px; border:1.5px solid #adadb5; border-radius:50%; position:absolute; right:15px; top:50%; transform:translateY(-50%); }
+.option:hover { border-color:var(--accent); }
+.option.selected { background:var(--tint); border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent); }
+.option.selected::after { content:"✓"; display:grid; place-items:center; color:white; background:var(--accent); border-color:var(--accent); font-size:12px; line-height:1; font-weight:800; }
+.option strong { font-size:1rem; font-weight:700; line-height:1.5; overflow-wrap:anywhere; }
+.option span { display:block; margin-top:4px; color:var(--muted); font-size:.89rem; line-height:1.55; }
+.custom-box { display:none; margin-top:16px; background:#f5f5f7; border-radius:14px; padding:16px; }
+.custom-box.show { display:block; }
+.nav { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:24px; }
+.btn { appearance:none; display:inline-flex; justify-content:center; align-items:center; min-height:46px; padding:10px 19px; border:1px solid transparent; border-radius:999px; line-height:1.45; font-weight:700; cursor:pointer; text-decoration:none; transition:background .15s,border-color .15s; }
+.btn.primary { color:#fff; background:var(--accent); }
+.btn.primary:hover:not(:disabled) { background:var(--accent-dark); }
+.btn.secondary { color:var(--accent-dark); background:var(--tint); }
+.btn.secondary:hover { border-color:var(--accent); }
+.btn.link { color:#fff; background:var(--accent); }
+.btn.link:hover { background:var(--accent-dark); }
+.btn:disabled { color:#696970; background:#e9e9ed; cursor:not-allowed; }
+.summary { display:grid; padding:0 17px; margin:18px 0 22px; border:1px solid var(--line); border-radius:14px; background:#fafafa; }
+.summary-row { display:grid; grid-template-columns:112px minmax(0,1fr); gap:12px; padding:13px 0; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }
+.summary-row:last-child { border-bottom:0; }
+.summary-row b { color:var(--muted); font-size:.9rem; font-weight:650; }
+.password { color:var(--accent-dark); background:var(--tint); border-radius:14px; padding:15px 16px; margin:0 0 22px; font-size:1.17rem; font-weight:750; }
+textarea { min-height:280px; resize:vertical; font-size:.91rem; }
+.tips-box,.footer-note { margin:12px 0 0; color:var(--muted); font-size:.86rem; }
+.copy-status { color:var(--accent-dark); font-size:.9rem; font-weight:650; }
+.result-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:14px; }
+.result-actions .btn { flex:0 1 auto; }
+@media(max-width:850px) {
+  .game-layout { grid-template-columns:1fr; gap:16px; }
+  .verification { display:grid; grid-template-columns:150px 1fr; column-gap:20px; align-items:start; }
+  .verification .score-info { grid-column:1; }
+  .verification form { grid-column:2; }
+  .wordwall-game { height:clamp(360px,60vw,490px); }
+}
+@media(max-width:560px) {
+  .wrap { width:calc(100% - 24px); padding:22px 0 35px; }
+  header { padding-bottom:20px; }
+  .subtitle { font-size:.96rem; }
+  .progress { gap:4px; margin-bottom:13px; }
+  .step-pill { flex-direction:column; gap:4px; text-align:center; padding:8px 1px 5px; font-size:.72rem; line-height:1.25; white-space:nowrap; }
+  .card { border-radius:18px; padding:19px 15px; }
+  .hint { margin-bottom:17px; font-size:.94rem; }
+  .options { grid-template-columns:1fr; gap:9px; }
+  .option { min-height:65px; padding:12px 42px 12px 14px; }
+  .wordwall-game { height:380px; }
+  .verification { display:block; padding:16px; }
+  .score-info { margin-bottom:15px; }
+  .target-score strong { font-size:2.5rem; }
+  .summary { padding:0 12px; }
+  .summary-row { grid-template-columns:80px minmax(0,1fr); gap:8px; }
+  .nav .btn { flex:1 1 auto; min-width:110px; }
+  .result-actions .btn { flex:1 1 auto; }
+}
+@media(prefers-reduced-motion:reduce) {
+ html { scroll-behavior:auto; }
+ * { transition:none!important; }
+}
   </style>
 </head>
 <body>
-  <div class="bg-deco"></div>
   <div class="wrap">
     <header>
-      <div class="eyebrow">🌟 2-3 青春倡議徽章提示語產生器</div>
-      <h1>2-3 青春心語Yes - 不迷路</h1>
-      <p class="subtitle">選好標語與風格，快速產生你的青春倡議徽章提示語。</p>
+      <span class="eyebrow">青春心語 Yes · 2-3 青春倡議徽章</span>
+      <h1>不迷路</h1>
+      <p class="subtitle">完成 Wordwall 闖關，再選擇標語與風格，製作你的青春倡議徽章。</p>
     </header>
 
-```
-<div class="progress" aria-label="流程進度">
-  <div class="step-pill active" id="pill1">1 功能說明</div>
-  <div class="step-pill" id="pill2">2 選標語</div>
-  <div class="step-pill" id="pill3">3 選風格</div>
-  <div class="step-pill" id="pill4">4 確認內容</div>
-  <div class="step-pill" id="pill5">5 提示語與密碼</div>
-</div>
 
-<section class="card active" id="page1">
-  <div class="hero-panel">
-    <div class="hero-badge">✨ 2-3 徽章提示語小工具</div>
-    <h2 class="hero-title">2-3 青春心語Yes - 不迷路</h2>
-    <p class="hero-text">選一個喜歡的標語，再挑一種風格，系統就會幫你整理出可直接貼到 Gemini 的提示語。</p>
-    <div class="hero-steps">
-      <div class="hero-step"><span>1</span><b>選標語</b></div>
-      <div class="hero-step"><span>2</span><b>選風格</b></div>
-      <div class="hero-step"><span>3</span><b>確認內容</b></div>
-      <div class="hero-step"><span>4</span><b>複製提示語</b></div>
+<ol class="progress" aria-label="製作進度">
+  <li class="step-pill active" id="pill1" aria-current="step"><span class="step-number" aria-hidden="true">1</span><span>Wordwall</span></li>
+  <li class="step-pill" id="pill2"><span class="step-number" aria-hidden="true">2</span><span>選標語</span></li>
+  <li class="step-pill" id="pill3"><span class="step-number" aria-hidden="true">3</span><span>選風格</span></li>
+  <li class="step-pill" id="pill4"><span class="step-number" aria-hidden="true">4</span><span>確認內容</span></li>
+  <li class="step-pill" id="pill5"><span class="step-number" aria-hidden="true">5</span><span>提示語與密碼</span></li>
+</ol>
+
+<section class="card active" id="page1" aria-labelledby="game-heading">
+  <h2 id="game-heading" tabindex="-1">Wordwall 闖關</h2>
+  <p class="hint">完成遊戲後，依結算畫面的實際得分填寫，通過才能開始製作徽章。</p>
+  <div class="game-layout">
+    <div>
+      <div class="game-frame">
+        <iframe class="wordwall-game" id="wordwall-game" title="2-3 不迷路 Wordwall 闖關遊戲" src="https://wordwall.net/tc/embed/d9f59fd7ba464350a6f415fba1489c05?themeId=23&amp;templateId=45&amp;fontStackId=0" width="500" height="380" frameborder="0" allowfullscreen></iframe>
+      </div>
+      <p class="game-help">遊戲無法載入？ <a href="https://wordwall.net/tc/embed/d9f59fd7ba464350a6f415fba1489c05?themeId=23&amp;templateId=45&amp;fontStackId=0" target="_blank" rel="noopener noreferrer">在新視窗開啟 Wordwall</a></p>
     </div>
-  </div>
-  <div class="nav">
-    <button class="btn secondary" onclick="resetAll()">重新開始</button>
-    <button class="btn primary" onclick="showPage(2)">開始製作</button>
+    <div class="verification">
+      <div class="score-info">
+        <p class="score-label">指定通關分數</p>
+        <div class="target-score"><strong>10</strong><span>分</span></div>
+        <p class="score-guidance">只有剛好 10 分才能通過，低於或高於指定分數均不通過。</p>
+      </div>
+      <form id="score-form" novalidate>
+        <label for="wordwall-score">我的遊戲得分</label>
+        <input type="text" maxlength="8" inputmode="numeric" autocomplete="off" id="wordwall-score" placeholder="輸入結算分數" aria-describedby="score-note score-feedback" required />
+        <button type="submit" class="btn primary">驗證分數並繼續</button>
+        <p class="score-feedback" id="score-feedback" role="alert" hidden></p>
+        <p class="form-note" id="score-note">請誠實填寫實際分數。本工具不會自動讀取 Wordwall 成績。</p>
+      </form>
+    </div>
   </div>
 </section>
 
 <section class="card" id="page2">
-  <h2>第二步：選擇標語</h2>
+  <h2>選擇倡議標語</h2>
   <p class="hint">請選擇一則推薦標語，或選擇「自訂標語」自行輸入。</p>
   <div class="options" id="sloganOptions"></div>
   <div class="custom-box" id="customBox">
@@ -126,13 +170,13 @@ input[type="text"]:focus,textarea:focus{ outline:none; border-color:color-mix(in
     <p class="footer-note">建議使用短句，避免過長造成圖片生成時文字不清楚。</p>
   </div>
   <div class="nav">
-    <button class="btn secondary" onclick="showPage(1)">上一步</button>
+    <button class="btn secondary" onclick="showPage(1)">返回闖關</button>
     <button class="btn primary" id="next2" onclick="goToStyle()" disabled>下一步：選風格</button>
   </div>
 </section>
 
 <section class="card" id="page3">
-  <h2>第三步：選擇徽章風格</h2>
+  <h2>選擇徽章風格</h2>
   <p class="hint">請選擇想要呈現的視覺風格。</p>
   <div class="options" id="styleOptions"></div>
   <div class="nav">
@@ -142,7 +186,7 @@ input[type="text"]:focus,textarea:focus{ outline:none; border-color:color-mix(in
 </section>
 
 <section class="card" id="page4">
-  <h2>第四步：確認目前選到的內容</h2>
+  <h2>確認徽章內容</h2>
   <div class="summary">
     <div class="summary-row"><b>程式版本</b><span>2-3 青春心語Yes - 不迷路</span></div>
     <div class="summary-row"><b>原始懶人包</b><span>青春不迷路</span></div>
@@ -156,7 +200,7 @@ input[type="text"]:focus,textarea:focus{ outline:none; border-color:color-mix(in
 </section>
 
 <section class="card" id="page5">
-  <h2>第五步：複製 Gemini 圖片生成提示語</h2>
+  <h2>你的徽章提示語已完成</h2>
   <p class="hint">請先複製提示語，再開啟 Gemini，自行上傳照片並貼上提示語生成圖片。</p>
   <div class="summary">
     <div class="summary-row"><b>程式版本</b><span>2-3 青春心語Yes - 不迷路</span></div>
@@ -164,24 +208,21 @@ input[type="text"]:focus,textarea:focus{ outline:none; border-color:color-mix(in
     <div class="summary-row"><b>標語</b><span id="sumSlogan"></span></div>
     <div class="summary-row"><b>風格</b><span id="sumStyle"></span></div>
   </div>
-  <div class="password" id="passwordBox">通關密碼：234【要三思】</div>
+  <div class="password" id="passwordBox" hidden></div>
   <label for="promptOutput">Gemini 圖片生成提示語</label>
   <textarea id="promptOutput" readonly></textarea>
-  <div class="tips-box">小提醒：先上傳個人照或團體照，再貼上這段提示語，通常比較容易生成出接近需求的徽章效果。</div>
-  <div class="nav">
-    <button class="btn secondary" onclick="showPage(4)">上一步</button>
-    <div>
-      <button class="btn primary" onclick="copyPrompt()">一鍵複製提示語</button>
-      <span class="copy-status" id="copyStatus"></span>
-    </div>
+  <div class="tips-box">小提醒：先上傳有權使用的個人照或團體照，再貼上提示語；使用他人照片前請取得同意。</div>
+  <div class="result-actions">
+    <button class="btn primary" onclick="copyPrompt()">一鍵複製提示語</button>
+    <a class="btn secondary" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">開啟 Gemini ↗</a>
+    <span class="copy-status" id="copyStatus" role="status"></span>
   </div>
   <div class="nav">
+    <button class="btn secondary" onclick="showPage(4)">上一步</button>
     <button class="btn secondary" onclick="resetAll()">重新開始</button>
-    <a class="btn link" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">開啟 Gemini</a>
   </div>
   <p class="footer-note">提醒：圖片生成時，請自行上傳想使用的個人照或團體照；通關密碼僅供活動使用，不會自動寫進提示語。</p>
 </section>
-```
 
   </div>
 
@@ -214,12 +255,46 @@ input[type="text"]:focus,textarea:focus{ outline:none; border-color:color-mix(in
       S6: { name: "夢幻柔光風", desc: "溫柔、明亮、有希望感，適合正向宣言。", prompt: "溫柔、明亮、有柔光與希望感，像青春宣言海報或溫暖的夢幻貼紙。" }
     };
 
-    const state = { slogan: "", sloganType: "", styleKey: "" };
+    const REQUIRED_SCORE = 10;
+    const state = { slogan: "", sloganType: "", styleKey: "", passed: false };
+    const scoreInput = document.getElementById('wordwall-score');
+    const scoreFeedback = document.getElementById('score-feedback');
+
+    function clearScoreFeedback() {
+      scoreInput.removeAttribute('aria-invalid');
+      scoreFeedback.textContent = '';
+      scoreFeedback.hidden = true;
+    }
+
+    function isPassingScore(value) {
+      const text = value.trim();
+      return /^[0-9]+$/.test(text) && Number(text) === REQUIRED_SCORE;
+    }
+
+    document.getElementById('score-form').addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!isPassingScore(scoreInput.value)) {
+        state.passed = false;
+        scoreInput.setAttribute('aria-invalid', 'true');
+        scoreFeedback.textContent = '尚未通過。請依結算畫面輸入實際分數，必須剛好 ' + REQUIRED_SCORE + ' 分才能繼續。';
+        scoreFeedback.hidden = false;
+        scoreInput.focus();
+        return;
+      }
+      state.passed = true;
+      clearScoreFeedback();
+      showPage(2);
+    });
+    scoreInput.addEventListener('input', () => {
+      state.passed = false;
+      clearScoreFeedback();
+    });
 
     function makeOption({ title, desc, onClick, selected }) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'option' + (selected ? ' selected' : '');
+      btn.setAttribute('aria-pressed', String(selected));
       btn.innerHTML = `<strong>${title}</strong>${desc ? `<span>${desc}</span>` : ''}`;
       btn.addEventListener('click', onClick);
       return btn;
@@ -244,6 +319,7 @@ input[type="text"]:focus,textarea:focus{ outline:none; border-color:color-mix(in
             customInput.value = '';
             document.getElementById('next2').disabled = false;
             renderSlogans();
+            box.querySelector('[aria-pressed=true]')?.focus();
           }
         }));
       });
@@ -275,17 +351,30 @@ input[type="text"]:focus,textarea:focus{ outline:none; border-color:color-mix(in
             state.styleKey = key;
             document.getElementById('next3').disabled = false;
             renderStyles();
+            box.querySelector('[aria-pressed=true]')?.focus();
           }
         }));
       });
     }
 
     function showPage(n) {
+      if (n > 1 && !state.passed) n = 1;
+      if (n < 1 || n > 5) return;
       for (let i = 1; i <= 5; i++) {
-        document.getElementById(`page${i}`).classList.toggle('active', i === n);
-        document.getElementById(`pill${i}`).classList.toggle('active', i === n);
+        const page = document.getElementById(`page${i}`);
+        const pill = document.getElementById(`pill${i}`);
+        page.classList.toggle('active', i === n);
+        pill.classList.toggle('active', i === n);
+        pill.classList.toggle('done', i < n);
+        if (i === n) pill.setAttribute('aria-current', 'step');
+        else pill.removeAttribute('aria-current');
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const heading = document.querySelector(`#page${n} h2`);
+      if (heading) {
+        heading.tabIndex = -1;
+        heading.focus({preventScroll: true});
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
     function goToStyle() {
@@ -311,13 +400,14 @@ input[type="text"]:focus,textarea:focus{ outline:none; border-color:color-mix(in
     }
 
     function goToResult() {
-      if (!state.styleKey || !state.slogan) return;
+      if (!state.passed || !state.styleKey || !state.slogan) return;
       const style = styles[state.styleKey];
       document.getElementById('sumSlogan').textContent = state.slogan;
       document.getElementById('sumStyle').textContent = `${style.name}：${style.desc}`;
       document.getElementById('promptOutput').value = buildPrompt(topic, state.slogan, style);
       document.getElementById('copyStatus').textContent = '';
       document.getElementById('passwordBox').textContent = `通關密碼：${topic.password}【要三思】`;
+      document.getElementById('passwordBox').hidden = false;
       showPage(5);
     }
 
@@ -364,12 +454,18 @@ input[type="text"]:focus,textarea:focus{ outline:none; border-color:color-mix(in
         const textarea = document.getElementById('promptOutput');
         textarea.focus();
         textarea.select();
-        document.execCommand('copy');
-        status.textContent = '已複製';
+        try {
+          status.textContent = document.execCommand('copy') ? '已複製' : '請手動複製已選取的文字';
+        } catch { status.textContent = '請手動複製已選取的文字'; }
       }
     }
 
     function resetAll() {
+      state.passed = false;
+      scoreInput.value = '';
+      clearScoreFeedback();
+      const game = document.getElementById('wordwall-game');
+      game.src = game.src;
       state.slogan='';
       state.sloganType='';
       state.styleKey='';
@@ -380,7 +476,8 @@ input[type="text"]:focus,textarea:focus{ outline:none; border-color:color-mix(in
       renderStyles();
       document.getElementById('copyStatus').textContent='';
       document.getElementById('promptOutput').value='';
-      document.getElementById('passwordBox').textContent = `通關密碼：${topic.password}【要三思】`;
+      document.getElementById('passwordBox').textContent = '';
+      document.getElementById('passwordBox').hidden = true;
       showPage(1);
     }
 
