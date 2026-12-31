@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2-3 青春心語Yes - 不迷路｜青春倡議徽章提示語產生器</title>
+  <title>青春不迷路｜2-3 青春倡議徽章</title>
   <style>
 :root {
   color-scheme: light;
@@ -40,18 +40,13 @@ h1 { margin:0; font-size:clamp(2rem,4.6vw,3.15rem); line-height:1.16; font-weigh
 .game-frame { background:#f4f4f6; border:1px solid var(--line); border-radius:15px; overflow:hidden; }
 .wordwall-game { display:block; border:0; width:100%; height:clamp(380px,46vw,540px); background:#f4f4f6; }
 .game-help { color:var(--muted); font-size:.86rem; margin:9px 0 0; }
+.score-instruction { margin:0 0 16px; font-size:.95rem; color:var(--muted); }
 .verification { min-width:0; padding:20px; border:1px solid var(--line); border-radius:16px; background:#fafafa; }
-.score-label { margin:0; font-size:.87rem; font-weight:650; color:var(--muted); }
-.target-score { display:flex; align-items:baseline; gap:5px; margin:2px 0 10px; color:var(--accent-dark); }
-.target-score strong { font-size:3rem; line-height:1.15; font-weight:760; letter-spacing:-.04em; font-variant-numeric:tabular-nums; }
-.target-score span { font-weight:650; }
-.score-guidance { font-size:.91rem; margin:0 0 17px; }
 label { display:block; font-weight:700; font-size:.95rem; margin:0 0 7px; }
 input[type=text], textarea { width:100%; padding:12px 14px; border:1px solid #b9b9c0; border-radius:12px; color:var(--text); background:#fff; line-height:1.65; }
 input::placeholder { color:#77777d; }
 input:focus,textarea:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--tint); }
 input[aria-invalid=true] { border-color:var(--danger); }
-.form-note { font-size:.8rem; color:var(--muted); margin:10px 0 0; line-height:1.55; }
 .verification .btn { width:100%; margin-top:12px; }
 .score-feedback { color:var(--danger); background:var(--danger-bg); border-radius:10px; font-size:.88rem; padding:10px 12px; margin:12px 0 0; }
 .score-feedback[hidden] { display:none; }
@@ -86,9 +81,7 @@ textarea { min-height:280px; resize:vertical; font-size:.91rem; }
 .result-actions .btn { flex:0 1 auto; }
 @media(max-width:850px) {
   .game-layout { grid-template-columns:1fr; gap:16px; }
-  .verification { display:grid; grid-template-columns:150px 1fr; column-gap:20px; align-items:start; }
-  .verification .score-info { grid-column:1; }
-  .verification form { grid-column:2; }
+  .verification { display:block; }
   .wordwall-game { height:clamp(360px,60vw,490px); }
 }
 @media(max-width:560px) {
@@ -103,8 +96,6 @@ textarea { min-height:280px; resize:vertical; font-size:.91rem; }
   .option { min-height:65px; padding:12px 42px 12px 14px; }
   .wordwall-game { height:380px; }
   .verification { display:block; padding:16px; }
-  .score-info { margin-bottom:15px; }
-  .target-score strong { font-size:2.5rem; }
   .summary { padding:0 12px; }
   .summary-row { grid-template-columns:80px minmax(0,1fr); gap:8px; }
   .nav .btn { flex:1 1 auto; min-width:110px; }
@@ -119,9 +110,9 @@ textarea { min-height:280px; resize:vertical; font-size:.91rem; }
 <body>
   <div class="wrap">
     <header>
-      <span class="eyebrow">青春心語 Yes · 2-3 青春倡議徽章</span>
-      <h1>不迷路</h1>
-      <p class="subtitle">完成 Wordwall 闖關，再選擇標語與風格，製作你的青春倡議徽章。</p>
+      <span class="eyebrow" id="phase-brand">青春心語Go · 2-3 青春倡議徽章</span>
+      <h1>青春不迷路</h1>
+      <p class="subtitle" id="phase-subtitle">完成 Wordwall 闖關，再選擇標語與風格，製作你的青春倡議徽章。</p>
     </header>
 
 
@@ -144,17 +135,12 @@ textarea { min-height:280px; resize:vertical; font-size:.91rem; }
       <p class="game-help">遊戲無法載入？ <a href="https://wordwall.net/tc/embed/d9f59fd7ba464350a6f415fba1489c05?themeId=23&amp;templateId=45&amp;fontStackId=0" target="_blank" rel="noopener noreferrer">在新視窗開啟 Wordwall</a></p>
     </div>
     <div class="verification">
-      <div class="score-info">
-        <p class="score-label">指定通關分數</p>
-        <div class="target-score"><strong>10</strong><span>分</span></div>
-        <p class="score-guidance">只有剛好 10 分才能通過，低於或高於指定分數均不通過。</p>
-      </div>
       <form id="score-form" novalidate>
+        <p class="score-instruction" id="score-note">玩完遊戲後，請輸入結算畫面上的分數。</p>
         <label for="wordwall-score">我的遊戲得分</label>
         <input type="text" maxlength="8" inputmode="numeric" autocomplete="off" id="wordwall-score" placeholder="輸入結算分數" aria-describedby="score-note score-feedback" required />
         <button type="submit" class="btn primary">驗證分數並繼續</button>
         <p class="score-feedback" id="score-feedback" role="alert" hidden></p>
-        <p class="form-note" id="score-note">請誠實填寫實際分數。本工具不會自動讀取 Wordwall 成績。</p>
       </form>
     </div>
   </div>
@@ -276,7 +262,9 @@ textarea { min-height:280px; resize:vertical; font-size:.91rem; }
       if (!isPassingScore(scoreInput.value)) {
         state.passed = false;
         scoreInput.setAttribute('aria-invalid', 'true');
-        scoreFeedback.textContent = '尚未通過。請依結算畫面輸入實際分數，必須剛好 ' + REQUIRED_SCORE + ' 分才能繼續。';
+        scoreFeedback.textContent = /^[0-9]+$/.test(scoreInput.value.trim())
+          ? '尚未通過，請重新挑戰遊戲，再輸入結算分數。'
+          : '請輸入遊戲結算畫面顯示的整數分數。';
         scoreFeedback.hidden = false;
         scoreInput.focus();
         return;
@@ -360,6 +348,12 @@ textarea { min-height:280px; resize:vertical; font-size:.91rem; }
     function showPage(n) {
       if (n > 1 && !state.passed) n = 1;
       if (n < 1 || n > 5) return;
+      document.getElementById('phase-brand').textContent = n === 1
+        ? '青春心語Go · 2-3 青春倡議徽章'
+        : '青春心語 Yes · 2-3 青春倡議徽章';
+      document.getElementById('phase-subtitle').textContent = n === 1
+        ? '完成 Wordwall 闖關，再選擇標語與風格，製作你的青春倡議徽章。'
+        : '選擇標語與風格，製作你的青春倡議徽章。';
       for (let i = 1; i <= 5; i++) {
         const page = document.getElementById(`page${i}`);
         const pill = document.getElementById(`pill${i}`);
